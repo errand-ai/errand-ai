@@ -15,12 +15,17 @@ on:
   push:
     branches: [main]
   pull_request:
+    # Drafts are skipped (see the `if:` on the jobs below), so `ready_for_review`
+    # is what runs this workflow the moment a PR leaves draft.
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
 
 jobs:
   validate-specs:
+    # Draft PRs run nothing; jobs that need this one skip too. Pushes always run.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: errand-ai-runner
     steps:
       - uses: actions/checkout@v7

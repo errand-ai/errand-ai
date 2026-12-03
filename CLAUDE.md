@@ -143,6 +143,8 @@ git push -u origin <feature-name>
 gh pr create --title "<short description>" --body "<details>"
 ```
 
+**Draft PRs run no CI.** `build.yml` and `openspec-validate.yml` skip every job on a draft (an `if:` on the jobs that nothing else needs; the rest skip through `needs`), and `claude-code-review.yml` already did. Marking a PR "Ready for review" fires `ready_for_review` and starts all three, so a draft gets no image and cannot be deployed to test. Renovate opens its PRs as drafts (`draftPR: true` in the shared `errand-ai/.github` preset); mark one ready to build it.
+
 ### 5. Verify the PR deployment before merging
 
 After pushing, CI builds container images and the Helm chart. **Before merging the PR**:
